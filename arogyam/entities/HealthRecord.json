@@ -1,0 +1,118 @@
+{
+  "name": "HealthRecord",
+  "type": "object",
+  "properties": {
+    "worker_id": {
+      "type": "string",
+      "description": "Reference to migrant worker"
+    },
+    "record_type": {
+      "type": "string",
+      "enum": [
+        "checkup",
+        "vaccination",
+        "treatment",
+        "screening",
+        "emergency"
+      ],
+      "description": "Type of health record"
+    },
+    "visit_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of medical visit"
+    },
+    "healthcare_provider": {
+      "type": "string",
+      "description": "Name of healthcare provider/facility"
+    },
+    "symptoms": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Symptoms reported or observed"
+    },
+    "diagnosis": {
+      "type": "string",
+      "description": "Medical diagnosis"
+    },
+    "treatment_given": {
+      "type": "string",
+      "description": "Treatment provided"
+    },
+    "medications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "dosage": {
+            "type": "string"
+          },
+          "duration": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Medications prescribed"
+    },
+    "vital_signs": {
+      "type": "object",
+      "properties": {
+        "temperature": {
+          "type": "number"
+        },
+        "blood_pressure": {
+          "type": "string"
+        },
+        "pulse": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "height": {
+          "type": "number"
+        }
+      },
+      "description": "Vital signs recorded"
+    },
+    "lab_results": {
+      "type": "string",
+      "description": "Laboratory test results"
+    },
+    "follow_up_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether follow-up is needed"
+    },
+    "follow_up_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date for follow-up appointment"
+    },
+    "infectious_disease": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this involves an infectious disease"
+    },
+    "quarantine_required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether quarantine is required"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Additional medical notes"
+    }
+  },
+  "required": [
+    "worker_id",
+    "record_type",
+    "visit_date",
+    "healthcare_provider"
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "MigrantWorker",
+  "type": "object",
+  "properties": {
+    "worker_id": {
+      "type": "string",
+      "description": "Unique worker identification number"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Complete name of the migrant worker"
+    },
+    "age": {
+      "type": "number",
+      "description": "Age in years"
+    },
+    "gender": {
+      "type": "string",
+      "enum": [
+        "male",
+        "female",
+        "other"
+      ],
+      "description": "Gender of the worker"
+    },
+    "phone_number": {
+      "type": "string",
+      "description": "Primary contact number"
+    },
+    "emergency_contact": {
+      "type": "string",
+      "description": "Emergency contact number"
+    },
+    "home_state": {
+      "type": "string",
+      "description": "State of origin"
+    },
+    "home_district": {
+      "type": "string",
+      "description": "District of origin"
+    },
+    "current_address": {
+      "type": "string",
+      "description": "Current address in Kerala"
+    },
+    "work_location": {
+      "type": "string",
+      "description": "Primary work location"
+    },
+    "employer": {
+      "type": "string",
+      "description": "Current employer name"
+    },
+    "occupation": {
+      "type": "string",
+      "enum": [
+        "construction",
+        "agriculture",
+        "domestic_work",
+        "manufacturing",
+        "hospitality",
+        "transportation",
+        "other"
+      ],
+      "description": "Type of work"
+    },
+    "arrival_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of arrival in Kerala"
+    },
+    "photo_url": {
+      "type": "string",
+      "description": "Profile photo URL"
+    },
+    "id_document_url": {
+      "type": "string",
+      "description": "Identity document photo URL"
+    },
+    "qr_code": {
+      "type": "string",
+      "description": "Unique QR code for the worker"
+    },
+    "languages_spoken": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Languages the worker can communicate in"
+    },
+    "health_status": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "under_treatment",
+        "quarantine",
+        "high_risk"
+      ],
+      "default": "healthy",
+      "description": "Current health status"
+    }
+  },
+  "required": [
+    "full_name",
+    "age",
+    "gender",
+    "phone_number",
+    "home_state",
+    "occupation"
+  ]
+}

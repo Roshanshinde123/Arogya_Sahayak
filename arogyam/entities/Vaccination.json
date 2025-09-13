@@ -1,0 +1,64 @@
+{
+  "name": "Vaccination",
+  "type": "object",
+  "properties": {
+    "worker_id": {
+      "type": "string",
+      "description": "Reference to migrant worker"
+    },
+    "vaccine_name": {
+      "type": "string",
+      "enum": [
+        "covid19",
+        "hepatitis_b",
+        "tetanus",
+        "influenza",
+        "typhoid",
+        "tuberculosis",
+        "other"
+      ],
+      "description": "Type of vaccine"
+    },
+    "vaccine_batch": {
+      "type": "string",
+      "description": "Vaccine batch number"
+    },
+    "dose_number": {
+      "type": "number",
+      "description": "Dose number (1st, 2nd, booster, etc.)"
+    },
+    "vaccination_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of vaccination"
+    },
+    "next_dose_due": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when next dose is due"
+    },
+    "healthcare_provider": {
+      "type": "string",
+      "description": "Provider who administered vaccine"
+    },
+    "location": {
+      "type": "string",
+      "description": "Location where vaccine was given"
+    },
+    "side_effects": {
+      "type": "string",
+      "description": "Any reported side effects"
+    },
+    "certificate_url": {
+      "type": "string",
+      "description": "URL to vaccination certificate"
+    }
+  },
+  "required": [
+    "worker_id",
+    "vaccine_name",
+    "dose_number",
+    "vaccination_date",
+    "healthcare_provider"
+  ]
+}
